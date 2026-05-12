@@ -9,10 +9,6 @@ export function CommunityPage({ posts, webinars, mentors, joinedCommunities, boo
           <h1 className="mt-3 text-3xl font-bold leading-tight text-navy-950 sm:text-4xl">Dukungan komunitas pengguna</h1>
           <p className="mt-3 max-w-3xl leading-7 text-slate-600">Forum, webinar, dan konsultasi mentor untuk mendukung perkembangan karier.</p>
         </div>
-        <button type="button" onClick={onBack} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-softBlue-200 bg-white px-5 py-3 font-bold text-navy-950 hover:bg-softBlue-50">
-          <ArrowLeft size={18} aria-hidden="true" />
-          Career Dashboard
-        </button>
       </div>
       <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
         <div className="rounded-md border border-softBlue-100 bg-white p-5 shadow-soft sm:p-6">

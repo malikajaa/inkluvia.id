@@ -1,19 +1,19 @@
 import { Menu, Sparkles, X } from "lucide-react";
 import { useState } from "react";
+import { Footer } from "../components/common/Footer";
 
 export function UserLayout({ children, activeView, onNavigate, onLogout }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const navItems = [
-    ["Onboarding", "onboarding"],
-    ["Assessment", "assessment"],
-    ["Smart Match", "smart-match"],
-    ["Training", "training"],
-    ["Karier", "career-dashboard"],
-    ["Community", "community"],
+    ["Beranda", "beranda"],
+    ["Cari Kerja", "smart-match"],
+    ["Pelatihan", "training"],
+    ["Riwayat", "history"],
+    ["Komunitas", "community"],
   ];
 
   return (
-    <div className="app-shell text-navy-950">
+    <div className="app-shell flex min-h-screen flex-col text-navy-950">
       <SkipLink />
       <header className="sticky top-0 z-40 border-b border-softBlue-100 bg-white/92 backdrop-blur">
         <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
@@ -22,6 +22,10 @@ export function UserLayout({ children, activeView, onNavigate, onLogout }) {
             {navItems.map(([label, view]) => (
               <NavButton key={view} label={label} view={view} activeView={activeView} onNavigate={onNavigate} />
             ))}
+            <button type="button" onClick={() => onNavigate("subscription")} className="flex items-center gap-2 rounded-full bg-gradient-to-r from-softBlue-100 to-softBlue-200 px-4 py-2 text-sm font-bold text-navy-950 hover:from-softBlue-200 hover:to-softBlue-300 transition-colors">
+              <Sparkles size={16} className="text-softBlue-700" />
+              Upgrade Pro
+            </button>
             <button type="button" onClick={onLogout} className="rounded-md border border-softBlue-200 bg-white px-4 py-2 text-sm font-bold text-navy-950 hover:bg-softBlue-50">
               Keluar
             </button>
@@ -40,7 +44,8 @@ export function UserLayout({ children, activeView, onNavigate, onLogout }) {
           <MobileNav navItems={navItems} activeView={activeView} onNavigate={onNavigate} onClose={() => setMobileOpen(false)} onLogout={onLogout} />
         ) : null}
       </header>
-      <main id="main-content">{children}</main>
+      <main id="main-content" className="flex-1">{children}</main>
+      <Footer />
     </div>
   );
 }
@@ -101,7 +106,11 @@ function MobileNav({ navItems, activeView, onNavigate, onClose, onLogout }) {
           </button>
         );
       })}
-      <button type="button" onClick={onLogout} className="rounded-md border border-softBlue-200 bg-white px-4 py-3 font-bold text-navy-950 hover:bg-softBlue-50">
+      <button type="button" onClick={() => { onClose(); onNavigate("subscription"); }} className="mt-2 flex items-center justify-center gap-2 rounded-md bg-gradient-to-r from-softBlue-100 to-softBlue-200 px-4 py-3 font-bold text-navy-950 hover:from-softBlue-200 hover:to-softBlue-300">
+        <Sparkles size={18} className="text-softBlue-700" />
+        Upgrade Pro
+      </button>
+      <button type="button" onClick={onLogout} className="mt-2 rounded-md border border-softBlue-200 bg-white px-4 py-3 font-bold text-navy-950 hover:bg-softBlue-50">
         Keluar
       </button>
     </div>

@@ -1,5 +1,6 @@
 import { ArrowRight, LogIn, Menu, Sparkles, X } from "lucide-react";
 import { useState } from "react";
+import { Footer } from "../components/common/Footer";
 
 export function PublicLayout({ children, onNavigate, onShowAuth }) {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -10,7 +11,7 @@ export function PublicLayout({ children, onNavigate, onShowAuth }) {
   };
 
   return (
-    <div className="app-shell text-navy-950">
+    <div className="app-shell flex min-h-screen flex-col text-navy-950">
       <SkipLink />
       <header className="sticky top-0 z-40 border-b border-softBlue-100 bg-white/92 backdrop-blur">
         <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
@@ -75,7 +76,8 @@ export function PublicLayout({ children, onNavigate, onShowAuth }) {
           </div>
         ) : null}
       </header>
-      <main id="main-content">{children}</main>
+      <main id="main-content" className="flex-1">{children}</main>
+      <Footer />
     </div>
   );
 }
@@ -104,3 +106,4 @@ function BrandButton({ onClick }) {
     </button>
   );
 }
+

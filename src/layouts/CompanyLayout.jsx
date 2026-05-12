@@ -1,5 +1,6 @@
 import { Menu, Sparkles, X } from "lucide-react";
 import { useState } from "react";
+import { Footer } from "../components/common/Footer";
 
 export function CompanyLayout({ children, activeView, companyProfile, onNavigate, onLogout }) {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -39,7 +40,7 @@ export function CompanyLayout({ children, activeView, companyProfile, onNavigate
           </button>
         </aside>
 
-        <div>
+        <div className="flex min-h-screen flex-col">
           <header className="sticky top-0 z-40 border-b border-softBlue-100 bg-white/95 px-4 py-4 backdrop-blur sm:px-6 lg:hidden">
             <div className="flex items-center justify-between">
               <BrandButton onClick={() => onNavigate("company-dashboard")} />
@@ -55,7 +56,10 @@ export function CompanyLayout({ children, activeView, companyProfile, onNavigate
             </div>
             {mobileOpen ? <MobileNav navItems={navItems} activeView={activeView} onNavigate={onNavigate} onClose={() => setMobileOpen(false)} onLogout={onLogout} /> : null}
           </header>
-          <main id="main-content">{children}</main>
+          <main id="main-content" className="flex-1">
+            {children}
+          </main>
+          <Footer />
         </div>
       </div>
     </div>

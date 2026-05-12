@@ -17,9 +17,12 @@ import { CompanyLayout } from "./layouts/CompanyLayout";
 import { LandingPage } from "./pages/public/LandingPage";
 import { AuthPage } from "./pages/public/AuthPage";
 import { UserOnboardingPage } from "./pages/user/UserOnboardingPage";
+import { BerandaPages } from "./pages/user/BerandaPages";
 import { AssessmentPage, ResultPage } from "./pages/user/AssessmentPages";
 import { JobDetailPage, SmartMatchPage } from "./pages/user/JobsPages";
-import { CareerDashboardPage, TrainingPage } from "./pages/user/TrainingCareerPages";
+import { TrainingPage, TrainingDetailPage } from "./pages/user/TrainingCareerPages";
+import { SubscriptionPage } from "./pages/user/SubscriptionPage";
+import { HistoryPage } from "./pages/user/HistoryPage";
 import { CommunityPage } from "./pages/user/CommunityPage";
 import { CompanyOnboardingPage } from "./pages/company/CompanyOnboardingPage";
 import {
@@ -39,8 +42,10 @@ function App() {
   const [assessment, setAssessment] = useState(defaultAssessment);
   const [jobFilter, setJobFilter] = useState("Semua");
   const [savedJobs, setSavedJobs] = useState(["ui-designer-junior"]);
-  const [appliedJobs, setAppliedJobs] = useState([]);
+  const [appliedJobs, setAppliedJobs] = useState(["ui-designer-junior"]);
   const [selectedJobId, setSelectedJobId] = useState(jobRecommendations[0].id);
+  const [enrolledTrainings, setEnrolledTrainings] = useState([trainingRecommendations[0].id]);
+  const [selectedTrainingId, setSelectedTrainingId] = useState(trainingRecommendations[0].id);
   const [joinedCommunities, setJoinedCommunities] = useState(["forum-portfolio"]);
   const [bookedMentors, setBookedMentors] = useState([]);
   const [shortlistedCandidates, setShortlistedCandidates] = useState(["cand-salsa"]);
@@ -61,6 +66,7 @@ function App() {
     [matchedJobs, jobFilter],
   );
   const selectedJob = matchedJobs.find((job) => job.id === selectedJobId) ?? matchedJobs[0];
+  const selectedTraining = trainingRecommendations.find((t) => t.id === selectedTrainingId) ?? trainingRecommendations[0];
   const selectedCandidate = candidateProfiles.find((candidate) => candidate.id === selectedCandidateId) ?? candidateProfiles[0];
 
   const navigate = (view) => {
@@ -95,6 +101,10 @@ function App() {
 
   const applyJob = (jobId) => {
     setAppliedJobs((current) => (current.includes(jobId) ? current : [...current, jobId]));
+  };
+
+  const enrollTraining = (trainingId) => {
+    setEnrolledTrainings((current) => (current.includes(trainingId) ? current : [...current, trainingId]));
   };
 
   const toggleCommunityJoin = (communityId) => {
@@ -159,10 +169,14 @@ function App() {
           setJobFilter,
           selectedJob,
           setSelectedJobId,
+          selectedTraining,
+          setSelectedTrainingId,
           savedJobs,
           appliedJobs,
+          enrolledTrainings,
           toggleSavedJob,
           applyJob,
+          enrollTraining,
           joinedCommunities,
           bookedMentors,
           toggleCommunityJoin,
@@ -206,10 +220,14 @@ function renderUserView(props) {
     setJobFilter,
     selectedJob,
     setSelectedJobId,
+    selectedTraining,
+    setSelectedTrainingId,
     savedJobs,
     appliedJobs,
+    enrolledTrainings,
     toggleSavedJob,
     applyJob,
+    enrollTraining,
     joinedCommunities,
     bookedMentors,
     toggleCommunityJoin,
@@ -225,7 +243,7 @@ function renderUserView(props) {
           assessment={assessment}
           result={assessmentResult}
           onAssessmentChange={setAssessment}
-          onBack={() => navigate("onboarding")}
+          onBack={() => navigate("beranda")}
           onContinue={() => navigate("result")}
         />
       );
@@ -235,8 +253,8 @@ function renderUserView(props) {
           profile={profile}
           result={assessmentResult}
           onBack={() => navigate("assessment")}
-          onRestart={() => navigate("onboarding")}
-          onContinue={() => navigate("smart-match")}
+          onRestart={() => navigate("beranda")}
+          onContinue={() => navigate("training")}
         />
       );
     case "smart-match":
@@ -255,8 +273,7 @@ function renderUserView(props) {
           }}
           onToggleSave={toggleSavedJob}
           onApply={applyJob}
-          onOpenTraining={() => navigate("training")}
-          onOpenCareer={() => navigate("career-dashboard")}
+          onContinue={() => navigate("beranda")}
         />
       );
     case "job-detail":
@@ -277,23 +294,33 @@ function renderUserView(props) {
           profile={profile}
           result={assessmentResult}
           trainings={trainingRecommendations}
-          onBack={() => navigate("smart-match")}
-          onOpenCareer={() => navigate("career-dashboard")}
+          onBack={() => navigate("assessment")}
+          onContinue={() => navigate("smart-match")}
+          onViewDetail={(id) => {
+            setSelectedTrainingId(id);
+            navigate("training-detail");
+          }}
         />
       );
-    case "career-dashboard":
+    case "training-detail":
       return (
-        <CareerDashboardPage
-          profile={profile}
-          result={assessmentResult}
-          jobs={matchedJobs}
-          savedCount={savedJobs.length}
-          appliedCount={appliedJobs.length}
-          trainings={trainingRecommendations}
+        <TrainingDetailPage
+          training={selectedTraining}
           onBack={() => navigate("training")}
-          onOpenSmartMatch={() => navigate("smart-match")}
+          onEnroll={() => { enrollTraining(selectedTraining.id); alert("Berhasil mendaftar pelatihan!"); navigate("history"); }}
         />
       );
+    case "history":
+      return (
+        <HistoryPage
+          jobs={filteredJobs}
+          trainings={trainingRecommendations}
+          appliedJobs={appliedJobs}
+          enrolledTrainings={enrolledTrainings}
+          onBack={() => navigate("beranda")}
+        />
+      );
+
     case "community":
       return (
         <CommunityPage
@@ -304,17 +331,37 @@ function renderUserView(props) {
           bookedMentors={bookedMentors}
           onToggleJoin={toggleCommunityJoin}
           onBookMentor={bookMentor}
-          onBack={() => navigate("career-dashboard")}
+          onBack={() => navigate("beranda")}
         />
       );
     case "onboarding":
-    default:
       return (
         <UserOnboardingPage
           profile={profile}
           onProfileChange={setProfile}
-          onBack={() => navigate("smart-match")}
+          onBack={() => navigate("beranda")}
           onContinue={() => navigate("assessment")}
+        />
+      );
+    case "subscription":
+      return (
+        <SubscriptionPage 
+          onBack={() => navigate("beranda")}
+          onSubscribe={() => { alert("Pembayaran berhasil! Akun Anda kini berstatus Pro."); navigate("beranda"); }}
+        />
+      );
+    case "beranda":
+    default:
+      return (
+        <BerandaPages
+          profile={profile}
+          onProfileChange={setProfile}
+          assessmentResult={assessmentResult}
+          jobs={filteredJobs}
+          trainings={trainingRecommendations}
+          appliedJobs={appliedJobs}
+          enrolledTrainings={enrolledTrainings}
+          onNavigate={navigate}
         />
       );
   }
