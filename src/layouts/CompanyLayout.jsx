@@ -6,9 +6,11 @@ export function CompanyLayout({ children, activeView, companyProfile, onNavigate
   const [mobileOpen, setMobileOpen] = useState(false);
   const navItems = [
     ["Dashboard", "company-dashboard"],
-    ["Company Setup", "company-onboarding"],
+    ["Profil Perusahaan", "company-profile"],
+    ["Posting Lowongan", "post-job"],
     ["Candidate List", "candidate-list"],
     ["Recruitment", "recruitment"],
+    ["Company Setup", "company-onboarding"],
   ];
 
   return (

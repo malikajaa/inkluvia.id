@@ -180,3 +180,107 @@ Validasi:
 - `Company` masuk ke `CompanyLayout` dan hanya melihat menu admin company.
 - `Company` tidak lagi diarahkan ke Skill Assessment kandidat.
 - Build production sukses setelah refactor.
+
+## Tahap 7 - Beranda, Riwayat, Subscription, dan Footer
+
+Status: Ready for review
+
+Yang dikerjakan:
+
+- Membuat halaman Beranda (`BerandaPages.jsx`) sebagai landing page utama user setelah login.
+- Menambahkan ringkasan kelengkapan profil dengan progress bar dan tombol aksi langsung.
+- Menambahkan preview Smart Job Match (2 rekomendasi teratas) di Beranda.
+- Menambahkan Skill Development Tracking (assessment score dan top job match) di Beranda.
+- Menampilkan Career Milestones di Beranda.
+- Menambahkan Riwayat Pendaftaran mini (filter Semua, Pelatihan, Pekerjaan) di Beranda.
+- Menambahkan panel samping Beranda: Status Kompetensi, Saran Pelatihan, dan akses cepat Komunitas.
+- Membuat halaman Riwayat Pendaftaran (`HistoryPage.jsx`) sebagai halaman dedicated dengan filter lengkap dan tampilan card.
+- Membuat halaman Subscription (`SubscriptionPage.jsx`) dengan dua paket: Inkluvia Basic (gratis) dan Inkluvia Pro (Rp 49.000/bln).
+- Menambahkan komponen `Footer.jsx` dengan branding Inkluvia.id dan copyright dinamis.
+- Mengintegrasikan semua halaman baru ke `App.jsx` dengan routing: `beranda`, `history`, dan `subscription`.
+- Menjadikan `beranda` sebagai view default setelah user login (menggantikan langsung ke onboarding).
+
+Catatan:
+
+- `BerandaPages` menjadi pusat navigasi user setelah login.
+- `HistoryPage` diakses dari Beranda dan menampilkan semua job yang dilamar dan pelatihan yang diikuti.
+- `SubscriptionPage` tersedia sebagai flow upgrade akun dengan dummy payment action.
+- Footer digunakan di `PublicLayout` untuk tampilan konsisten halaman publik.
+- Semua data masih menggunakan local state dan dummy data.
+
+---
+
+## Kekurangan Project (Berdasarkan Analisis & Revisi Dosen)
+
+Berikut daftar fitur dan halaman yang belum ada atau belum lengkap berdasarkan PRD dan masukan dari dosen pembimbing.
+
+### 1. Halaman Mitra (Belum Ada)
+
+Belum ada halaman khusus untuk mitra platform, seperti lembaga pelatihan, UMKM, dan komunitas disabilitas.
+
+Yang dibutuhkan:
+- Halaman daftar mitra (lembaga pelatihan, perusahaan inklusif, komunitas)
+- Profil singkat mitra dan jenis kerja sama
+- Tombol aksi dummy: hubungi mitra atau lihat program mitra
+
+### 2. Halaman Company Kurang Lengkap (Revisi Dosen)
+
+Sisi company saat ini hanya mencakup Employer Dashboard, Candidate List, Candidate Detail, dan Recruitment Management. Beberapa bagian yang masih kurang:
+
+- Belum ada halaman profil perusahaan yang bisa diedit dan ditampilkan ke publik
+- Belum ada halaman posting lowongan kerja oleh company
+- Belum ada halaman manajemen aksesibilitas tempat kerja yang lebih detail
+- Halaman Company tidak memiliki menu navigasi yang mencerminkan fitur lengkap (hanya 4 menu saat ini)
+
+### 3. Fitur Interview untuk User Side (Revisi Dosen)
+
+Saat ini user hanya bisa melamar pekerjaan (apply) dan melihat statusnya sebagai "Diproses". Belum ada:
+
+- Halaman atau notifikasi undangan interview dari company
+- Halaman konfirmasi kehadiran interview (accept/reject offer interview)
+- Status tracking lamaran yang lebih detail: Dilamar → Shortlist → Diundang Interview → Penawaran
+- Jadwal interview dummy yang bisa dilihat user
+
+### 4. Konten Komunitas Belum Lengkap (Revisi Dosen)
+
+Halaman komunitas saat ini hanya menampilkan forum post, webinar, dan mentor dengan data dummy statis. Yang belum ada:
+
+- Konten diskusi forum yang lebih nyata dan bervariasi (lebih banyak post dummy)
+- Halaman detail diskusi forum (thread view)
+- Jadwal webinar yang lebih lengkap dengan tombol daftar/reminder dummy
+- Profil mentor yang lebih detail (pengalaman, spesialisasi, slot waktu tersedia)
+- Notifikasi atau konfirmasi setelah booking sesi mentor
+
+### 5. Halaman Trust Evidence (Belum Ada)
+
+Salah satu core solution PRD adalah Trust Evidence, namun belum ada halaman dedicated untuk ini.
+
+Yang dibutuhkan:
+- Halaman upload portofolio dan sertifikat (dummy/simulasi)
+- Tampilan skill badge yang dihasilkan dari data profil
+- Visualisasi Trust Score yang lebih jelas untuk user
+- Koneksi antara Trust Evidence user dengan tampilan di sisi company (Candidate Detail)
+
+### 6. Halaman Profil User (Belum Ada)
+
+Tidak ada halaman profil khusus yang bisa diakses user kapan saja dari navigasi.
+
+Yang dibutuhkan:
+- Menu "Profil" di navigasi user
+- Halaman yang menampilkan ringkasan profil: nama, lokasi, disability, skill, minat
+- Tombol edit yang mengarah ke Onboarding untuk memperbarui data
+- Tampilan Trust Score dan skill badge di profil
+
+### 7. Career Dashboard Mandiri (Kurang Lengkap)
+
+Career Dashboard sudah sebagian ada di Beranda, namun belum ada halaman mandiri seperti yang dirancang di Tahap 4.
+
+Yang belum ada:
+- Halaman Career Dashboard tersendiri dengan data yang lebih lengkap
+- Income projection tracking
+- Career readiness score
+- Ringkasan jumlah lamaran, pelatihan selesai, dan pencapaian
+
+### 8. Halaman 404 / Not Found (Minor)
+
+Belum ada halaman fallback jika pengguna mengakses view yang tidak dikenal.

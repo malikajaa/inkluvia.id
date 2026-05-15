@@ -21,6 +21,9 @@ export function PublicLayout({ children, onNavigate, onShowAuth }) {
             <button type="button" onClick={goHome} className="rounded-md px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-softBlue-50">
               Beranda
             </button>
+            <button type="button" onClick={() => onNavigate("mitra")} className="rounded-md px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-softBlue-50">
+              Mitra
+            </button>
             <button
               type="button"
               onClick={() => onShowAuth("login")}
@@ -55,6 +58,9 @@ export function PublicLayout({ children, onNavigate, onShowAuth }) {
             <div className="mx-auto grid max-w-7xl gap-3">
               <button type="button" onClick={goHome} className="rounded-md px-3 py-3 text-left font-semibold text-slate-700">
                 Beranda
+              </button>
+              <button type="button" onClick={() => { setMobileOpen(false); onNavigate("mitra"); }} className="rounded-md px-3 py-3 text-left font-semibold text-slate-700">
+                Mitra
               </button>
               <button
                 type="button"

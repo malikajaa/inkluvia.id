@@ -7,9 +7,11 @@ export function UserLayout({ children, activeView, onNavigate, onLogout }) {
   const navItems = [
     ["Beranda", "beranda"],
     ["Cari Kerja", "smart-match"],
+    ["Interview", "interview"],
     ["Pelatihan", "training"],
-    ["Riwayat", "history"],
     ["Komunitas", "community"],
+    ["Karier", "career-dashboard"],
+    ["Profil", "profile"],
   ];
 
   return (
@@ -17,7 +19,7 @@ export function UserLayout({ children, activeView, onNavigate, onLogout }) {
       <SkipLink />
       <header className="sticky top-0 z-40 border-b border-softBlue-100 bg-white/92 backdrop-blur">
         <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-          <BrandButton onClick={() => onNavigate("smart-match")} />
+          <BrandButton onClick={() => onNavigate("beranda")} />
           <div className="hidden items-center gap-3 xl:flex">
             {navItems.map(([label, view]) => (
               <NavButton key={view} label={label} view={view} activeView={activeView} onNavigate={onNavigate} />

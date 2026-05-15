@@ -16,6 +16,7 @@ import { UserLayout } from "./layouts/UserLayout";
 import { CompanyLayout } from "./layouts/CompanyLayout";
 import { LandingPage } from "./pages/public/LandingPage";
 import { AuthPage } from "./pages/public/AuthPage";
+import { MitraPage } from "./pages/public/MitraPage";
 import { UserOnboardingPage } from "./pages/user/UserOnboardingPage";
 import { BerandaPages } from "./pages/user/BerandaPages";
 import { AssessmentPage, ResultPage } from "./pages/user/AssessmentPages";
@@ -23,7 +24,11 @@ import { JobDetailPage, SmartMatchPage } from "./pages/user/JobsPages";
 import { TrainingPage, TrainingDetailPage } from "./pages/user/TrainingCareerPages";
 import { SubscriptionPage } from "./pages/user/SubscriptionPage";
 import { HistoryPage } from "./pages/user/HistoryPage";
-import { CommunityPage } from "./pages/user/CommunityPage";
+import { CommunityPage, ForumDetailPage } from "./pages/user/CommunityPage";
+import { TrustEvidencePage } from "./pages/user/TrustEvidencePage";
+import { ProfilePage } from "./pages/user/ProfilePage";
+import { InterviewPage } from "./pages/user/InterviewPage";
+import { CareerDashboardPage } from "./pages/user/CareerDashboardPage";
 import { CompanyOnboardingPage } from "./pages/company/CompanyOnboardingPage";
 import {
   CandidateDetailPage,
@@ -31,6 +36,7 @@ import {
   EmployerDashboardPage,
   RecruitmentPage,
 } from "./pages/company/CompanyDashboardPages";
+import { CompanyProfilePage, PostJobPage } from "./pages/company/CompanyExtendedPages";
 
 function App() {
   const [activeRole, setActiveRole] = useState("public");
@@ -48,6 +54,8 @@ function App() {
   const [selectedTrainingId, setSelectedTrainingId] = useState(trainingRecommendations[0].id);
   const [joinedCommunities, setJoinedCommunities] = useState(["forum-portfolio"]);
   const [bookedMentors, setBookedMentors] = useState([]);
+  const [registeredWebinars, setRegisteredWebinars] = useState([]);
+  const [selectedPostId, setSelectedPostId] = useState(null);
   const [shortlistedCandidates, setShortlistedCandidates] = useState(["cand-salsa"]);
   const [interviewCandidates, setInterviewCandidates] = useState(["cand-bima"]);
   const [selectedCandidateId, setSelectedCandidateId] = useState(candidateProfiles[0].id);
@@ -117,6 +125,10 @@ function App() {
     setBookedMentors((current) => (current.includes(mentorId) ? current : [...current, mentorId]));
   };
 
+  const registerWebinar = (webinarId) => {
+    setRegisteredWebinars((current) => (current.includes(webinarId) ? current : [...current, webinarId]));
+  };
+
   const toggleShortlist = (candidateId) => {
     setShortlistedCandidates((current) =>
       current.includes(candidateId) ? current.filter((id) => id !== candidateId) : [...current, candidateId],
@@ -179,31 +191,41 @@ function App() {
           enrollTraining,
           joinedCommunities,
           bookedMentors,
+          registeredWebinars,
+          selectedPostId,
+          setSelectedPostId,
           toggleCommunityJoin,
           bookMentor,
+          registerWebinar,
           navigate,
         })}
       </UserLayout>
     );
   }
 
-  return (
-    <PublicLayout onNavigate={navigate} onShowAuth={showAuth}>
-      {activeView === "auth" ? (
-        <AuthPage
-          authMode={authMode}
-          selectedRole={selectedRole}
-          roleLabel={roleLabel}
-          onModeChange={setAuthMode}
-          onRoleChange={setSelectedRole}
-          onBack={() => navigate("landing")}
-          onContinue={enterPrototype}
-        />
-      ) : (
-        <LandingPage onStart={() => showAuth("register")} />
-      )}
-    </PublicLayout>
-  );
+  if (activeRole === "public") {
+    return (
+      <PublicLayout onNavigate={navigate} onShowAuth={showAuth}>
+        {activeView === "auth" ? (
+          <AuthPage
+            authMode={authMode}
+            selectedRole={selectedRole}
+            roleLabel={roleLabel}
+            onModeChange={setAuthMode}
+            onRoleChange={setSelectedRole}
+            onBack={() => navigate("landing")}
+            onContinue={enterPrototype}
+          />
+        ) : activeView === "mitra" ? (
+          <MitraPage />
+        ) : (
+          <LandingPage onStart={() => showAuth("register")} />
+        )}
+      </PublicLayout>
+    );
+  }
+
+  return null;
 }
 
 function renderUserView(props) {
@@ -230,8 +252,12 @@ function renderUserView(props) {
     enrollTraining,
     joinedCommunities,
     bookedMentors,
+    registeredWebinars,
+    selectedPostId,
+    setSelectedPostId,
     toggleCommunityJoin,
     bookMentor,
+    registerWebinar,
     navigate,
   } = props;
 
@@ -322,6 +348,17 @@ function renderUserView(props) {
       );
 
     case "community":
+      if (selectedPostId) {
+        const post = communityPosts.find((p) => p.id === selectedPostId);
+        return (
+          <ForumDetailPage
+            post={post}
+            joinedCommunities={joinedCommunities}
+            onToggleJoin={toggleCommunityJoin}
+            onBack={() => setSelectedPostId(null)}
+          />
+        );
+      }
       return (
         <CommunityPage
           posts={communityPosts}
@@ -329,8 +366,11 @@ function renderUserView(props) {
           mentors={mentors}
           joinedCommunities={joinedCommunities}
           bookedMentors={bookedMentors}
+          registeredWebinars={registeredWebinars}
           onToggleJoin={toggleCommunityJoin}
           onBookMentor={bookMentor}
+          onRegisterWebinar={registerWebinar}
+          onViewPost={(postId) => setSelectedPostId(postId)}
           onBack={() => navigate("beranda")}
         />
       );
@@ -348,6 +388,41 @@ function renderUserView(props) {
         <SubscriptionPage 
           onBack={() => navigate("beranda")}
           onSubscribe={() => { alert("Pembayaran berhasil! Akun Anda kini berstatus Pro."); navigate("beranda"); }}
+        />
+      );
+    case "trust-evidence":
+      return (
+        <TrustEvidencePage
+          profile={profile}
+          assessmentResult={assessmentResult}
+          onNavigate={navigate}
+        />
+      );
+    case "profile":
+      return (
+        <ProfilePage
+          profile={profile}
+          assessmentResult={assessmentResult}
+          onNavigate={navigate}
+        />
+      );
+    case "interview":
+      return (
+        <InterviewPage
+          appliedJobs={appliedJobs}
+          jobs={filteredJobs}
+          onNavigate={navigate}
+        />
+      );
+    case "career-dashboard":
+      return (
+        <CareerDashboardPage
+          profile={profile}
+          assessmentResult={assessmentResult}
+          appliedJobs={appliedJobs}
+          enrolledTrainings={enrolledTrainings}
+          jobs={filteredJobs}
+          trainings={trainingRecommendations}
         />
       );
     case "beranda":
@@ -396,6 +471,18 @@ function renderCompanyView(props) {
   };
 
   switch (activeView) {
+    case "company-profile":
+      return (
+        <CompanyProfilePage
+          companyProfile={companyProfile}
+          onCompanyProfileChange={setCompanyProfile}
+          onNavigate={navigate}
+        />
+      );
+    case "post-job":
+      return (
+        <PostJobPage onNavigate={navigate} />
+      );
     case "company-onboarding":
       return (
         <CompanyOnboardingPage
